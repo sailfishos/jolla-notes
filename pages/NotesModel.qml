@@ -26,13 +26,13 @@ ListModel {
         source: "notesmodel.js"
         onMessage: {
             if (messageObject.reply === "insert") {
-                model.newNoteInserted()
+                model.newNoteInserted(messageObject.uid)
             } else if (messageObject.reply == "update") {
                 populated = true
             }
         }
     }
-    signal newNoteInserted
+    signal newNoteInserted(string uid)
 
     Component.onCompleted: {
         refresh()
@@ -60,10 +60,13 @@ ListModel {
 
     function newNote(position, initialtext, color) {
         var _color = color + "" // convert to string
+        var insertedUid = ''
         Database.newNote(position, _color, initialtext, function (note) {
-            var msg = {'action': 'insert', 'model': model, "uid": note.uid, "text": note.text, "color": note.color }
+            insertedUid = note.uid + "" // convert to string
+            var msg = {'action': 'insert', 'model': model, "uid": insertedUid, "text": note.text, "color": note.color }
             worker.sendMessage(msg)
         })
+        return insertedUid
     }
 
     function updateNote(uid, text) {

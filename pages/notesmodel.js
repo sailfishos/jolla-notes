@@ -59,5 +59,5 @@ WorkerScript.onMessage = function(msg) {
     }
 
     model.sync()
-    WorkerScript.sendMessage({"reply": msg.action})
+    WorkerScript.sendMessage({"reply": msg.action, "uid": msg.uid})
 }

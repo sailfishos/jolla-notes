@@ -26,6 +26,9 @@ Page {
     highContrast: true
 
     onUidChanged: {
+        if (uid == '')
+            return
+
         var item = notesModel.getByUid(uid)
         if (item != undefined) {
             potentialPage = 0
@@ -33,7 +36,7 @@ Page {
             noteview.text = item.text
             noteview.color = item.color
             loaded = true
-        } else {
+        } else if (!potentialPage) {
             console.warn("note not found, uid = ", uid)
         }
     }
@@ -54,8 +57,12 @@ Page {
             noteview.savedText = text
             if (potentialPage) {
                 if (text.trim() != '') {
-                    notesModel.newNote(potentialPage, text, noteview.color)
-                    return true
+                    var insertedUid = notesModel.newNote(potentialPage, text, noteview.color)
+                    if (insertedUid != '') {
+                        page.uid = insertedUid
+                        potentialPage = 0
+                        return true
+                    }
                 }
             } else if (page.uid != '') {
                 notesModel.updateNote(page.uid, text)
@@ -209,9 +216,13 @@ Page {
                                                   potentialPage: 1,
                                                   editMode: true
                                               }, PageStackAction.Immediate)
-                        notesModel.newNoteInserted.disconnect(replace)
+                        notesModel.newNoteInserted.disconnect(replaceAfterInsert)
                         saving = false
                     }
+                }
+
+                function replaceAfterInsert() {
+                    replace(false)
                 }
 
                 //: Create a new note ready for editing
@@ -221,7 +232,7 @@ Page {
                 onDelayedClick: {
                     if (saveNote()) {
                         saving = true
-                        notesModel.newNoteInserted.connect(replace)
+                        notesModel.newNoteInserted.connect(replaceAfterInsert)
                     }
                     newNoteAnimation.restart()
                 }
