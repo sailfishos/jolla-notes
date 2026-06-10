@@ -12,6 +12,8 @@ ApplicationWindow {
     id: app
 
     property Item currentNotePage
+    // exposed as a property so that the tests can access it
+    property NotesModel notesModel: NotesModel { id: notesModel }
 
     initialPage: Component {
         OverviewPage {
@@ -31,9 +33,6 @@ ApplicationWindow {
     allowedOrientations: defaultAllowedOrientations
     _defaultPageOrientations: Orientation.All
     _defaultLabelFormat: Text.PlainText
-
-    // exposed as a property so that the tests can access it
-    property NotesModel notesModel: NotesModel { id: notesModel }
 
     function openNewNote(operationType) {
         pageStack.pop(null, PageStackAction.Immediate)

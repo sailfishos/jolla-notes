@@ -21,6 +21,7 @@ class VNoteConverter : public QObject
 
 public:
     VNoteConverter(QObject *parent = 0);
+
     Q_INVOKABLE QString vNote(const QString &noteText,
                               const QDateTime &createdDate = QDateTime(),
                               const QDateTime &modifiedDate = QDateTime()) const;

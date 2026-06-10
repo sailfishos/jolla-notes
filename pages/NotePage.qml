@@ -53,6 +53,16 @@ Page {
         }
     }
 
+    onPotentialPageChanged: {
+        if (potentialPage) {
+            noteview.savedText = ''
+            noteview.text = ''
+            page.uid = ''
+            noteview.color = notesModel.nextColor()
+            noteview.pageNumber = potentialPage
+        }
+    }
+
     function saveNote() {
         var text = textArea.text
         if (text != noteview.savedText) {
@@ -74,16 +84,6 @@ Page {
             }
         }
         return false
-    }
-
-    onPotentialPageChanged: {
-        if (potentialPage) {
-            noteview.savedText = ''
-            noteview.text = ''
-            page.uid = ''
-            noteview.color = notesModel.nextColor()
-            noteview.pageNumber = potentialPage
-        }
     }
 
     function openColorPicker() {
@@ -138,8 +138,6 @@ Page {
         contentHeight: column.y + column.height
 
         PullDownMenu {
-            id: pulley
-
             MenuItem {
                 //% "Change color"
                 text: qsTrId("notes-me-note-color")
@@ -150,8 +148,10 @@ Page {
                 //% "Delete"
                 text: qsTrId("notes-me-delete-note")
                 onClicked: deleteNoteAnimation.restart()
+
                 SequentialAnimation {
                     id: deleteNoteAnimation
+
                     NumberAnimation {
                         target: noteview
                         property: "opacity"
@@ -181,10 +181,12 @@ Page {
                 text: qsTrId("notes-me-share-note")
                 enabled: noteview.text.trim() != ''
                 onClicked: {
-                    var fileName = page.noteFileName(noteview.text) + (transferAsVNoteConfig.value == true ? ".vnt" : ".txt")
+                    var fileName = page.noteFileName(noteview.text) + (transferAsVNoteConfig.value == true
+                                                                       ? ".vnt" : ".txt")
                     var mimeType = transferAsVNoteConfig.value == true ? "text/x-vnote" : "text/plain"
                     // vnoteConverter is a global installed by notes.cpp
-                    var noteText = transferAsVNoteConfig.value == true ? vnoteConverter.vNote(textArea.text) : textArea.text
+                    var noteText = transferAsVNoteConfig.value == true ? vnoteConverter.vNote(textArea.text)
+                                                                       : textArea.text
                     var content = {
                         "name": fileName,
                         "data": noteText,
@@ -210,9 +212,21 @@ Page {
             }
             MenuItem {
                 id: saveItem
-                enabled: !saving
 
                 property bool saving
+
+                //: Create a new note ready for editing
+                //% "New note"
+                text: qsTrId("notes-me-new-note")
+                enabled: !saving
+
+                onDelayedClick: {
+                    if (saveNote()) {
+                        saving = true
+                        notesModel.newNoteInserted.connect(replace)
+                    }
+                    newNoteAnimation.restart()
+                }
 
                 function replace(force) {
                     if (!newNoteAnimation.running || force) {
@@ -224,19 +238,6 @@ Page {
                         saving = false
                     }
                 }
-
-                //: Create a new note ready for editing
-                //% "New note"
-                text: qsTrId("notes-me-new-note")
-
-                onDelayedClick: {
-                    if (saveNote()) {
-                        saving = true
-                        notesModel.newNoteInserted.connect(replace)
-                    }
-                    newNoteAnimation.restart()
-                }
-
 
                 SequentialAnimation {
                     id: newNoteAnimation
@@ -267,8 +268,6 @@ Page {
                 height: Theme.itemSizeLarge
 
                 ColorItem {
-                    id: colorItem
-
                     color: noteview.color
                     pageNumber: noteview.pageNumber
                     onClicked: openColorPicker()

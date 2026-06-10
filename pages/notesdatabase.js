@@ -49,7 +49,7 @@ function upgradeSchema(db) {
     if (db.version == '2') {
         db.changeVersion('2', '3', function (tx) {
             // "next_color_index" table may be missing because it was never backed up.
-            var results = tx.executeSql('SELECT name FROM sqlite_master WHERE type="table" AND name="next_color_index"');
+            var results = tx.executeSql('SELECT name FROM sqlite_master WHERE type="table" AND name="next_color_index"')
             if (results.rows.length) {
                 var r = tx.executeSql('SELECT value FROM next_color_index LIMIT 1')
                 migrated_color_index = parseInt(r.rows.item(0).value, 10)
@@ -152,7 +152,7 @@ function moveToTop(uid) {
 }
 
 function deleteNote(uid) {
-    var db = openDb();
+    var db = openDb()
     db.transaction(function (tx) {
         tx.executeSql('UPDATE notes SET pagenr = pagenr - 1 WHERE pagenr > (SELECT pagenr FROM notes WHERE rowid = ?)',
                       [uid])
