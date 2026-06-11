@@ -47,7 +47,8 @@ public:
     void registerTypes(const char *uri)
     {
         Q_UNUSED(uri)
-        qmlRegisterUncreatableType<AppTranslator>(uri, 1, 0, "NotesSettingsTranslations", "Notes settings translations loaded by import");
+        qmlRegisterUncreatableType<AppTranslator>(uri, 1, 0, "NotesSettingsTranslations",
+                                                  "Notes settings translations loaded by import");
     }
 };
 

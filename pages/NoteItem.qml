@@ -71,8 +71,6 @@ GridItem {
         }
 
         Rectangle {
-            id: colortag
-
             property string testName: "colortag"
 
             anchors.bottom: parent.bottom
@@ -85,8 +83,6 @@ GridItem {
     }
 
     Text {
-        id: pagenumber
-
         anchors.baseline: parent.bottom
         anchors.baselineOffset: -Theme.paddingMedium
         anchors.right: parent.right

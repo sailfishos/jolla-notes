@@ -153,7 +153,6 @@ Page {
                 flashAnim.running = true
             }
 
-
             text: model.text ? Theme.highlightText(model.text.substr(0, Math.min(model.text.length, 300)),
                                                    notesModel.filter, Theme.highlightColor)
                              : ""
@@ -239,11 +238,12 @@ Page {
             }
 
             MenuItem {
+                property string uid
+
                 //: Move this note to be first in the list
                 //% "Move to top"
                 text: qsTrId("notes-la-move-to-top")
                 visible: contextMenu.parent && contextMenu.parent.uid != ''
-                property string uid
                 onClicked: uid = contextMenu.parent.uid // parent is null by the time delayedClick() is called
                 onDelayedClick: notesModel.moveToTop(uid)
             }

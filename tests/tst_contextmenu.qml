@@ -19,8 +19,8 @@ JollaNotes.Notes {
         name: "ContextMenu"
         when: windowShown
 
-        property variant notes
-        property variant itemlocs
+        property var notes
+        property var itemlocs
 
         function init() {
             activate()
@@ -45,9 +45,11 @@ JollaNotes.Notes {
             var old_height = items[1].height
             verify_displayed(items[1], "note '" + defaultNotes[1] + "'")
             longclick_center(items[1])
+            var i
+
             // Context menu should now have opened. Check that:
             // 1. all other delegates are faded and disabled
-            for (var i = 0; i < items.length; i++) {
+            for (i = 0; i < items.length; i++) {
                 if (i == 1) {
                     verify(items[i].enabled, "selected item still enabled")
                     verify(items[i].highlighted, "selected item is highlighted")
@@ -74,7 +76,7 @@ JollaNotes.Notes {
             var checkitems = []
             verify_displayed(menu, "context menu")
             checkitems.push(menu)
-            for (var i = 0; i < defaultNotes.length; i++) {
+            for (i = 0; i < defaultNotes.length; i++) {
                 var checkitem = find_real_text(items[i], defaultNotes[i])
                 verify_displayed(checkitem, "note '" + defaultNotes[i] + "'")
                 checkitems.push(checkitem)
@@ -102,11 +104,11 @@ JollaNotes.Notes {
             var notemap = {}
             notemap[0] = 1
             notemap[1] = 0
-            for (var i = 2; i < defaultNotes.length; i++) {
+            for (i = 2; i < defaultNotes.length; i++) {
                 notemap[i] = i
             }
 
-            for (var i = 0; i < defaultNotes.length; i++) {
+            for (i = 0; i < defaultNotes.length; i++) {
                 var pos = main.mapFromItem(items[i], 0, 0)
                 compare(pos, itemlocs[notemap[i]],
                         "note '" + defaultNotes[i] + "' moved to index " + notemap[i])

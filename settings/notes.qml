@@ -35,8 +35,6 @@ ApplicationSettings {
     }
 
     Label {
-        id: vnoteWarningLabel
-
         anchors.left: transferFormatCombo.left
         anchors.leftMargin: transferFormatCombo.labelMargin
         anchors.right: parent.right
